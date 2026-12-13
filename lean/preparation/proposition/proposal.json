@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M(n,k)$ be the least common multiple of the $k$ consecutive integers $n+1,\\ldots,n+k$.",
+      "id": "interval-lcm",
+      "lean_fragment": "(Finset.Ioc n (n + k)).lcm id",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n,m$ be nonnegative integers and $k\\ge 1$ be an integer.",
+      "id": "quantifiers-and-length",
+      "lean_fragment": "∀ (m n k : ℕ), k > 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Assume $m\\ge n+k$, so the second interval starts at $m+1$, strictly after the end $n+k$ of the first.",
+      "id": "disjointness",
+      "lean_fragment": "m ≥ n + k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that two disjoint intervals of the same length always have different least common multiples? In the notation above, the conjecture is $$M(n,k)\\ne M(m,k).$$",
+      "id": "universal-inequality",
+      "lean_fragment": "∀ (m n k : ℕ), k > 0 → m ≥ n + k →\n  (Finset.Ioc m (m + k)).lcm id ≠ (Finset.Ioc n (n + k)).lcm id",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-214b3aff4fb1045ea5695a14e66a7bbf024f565e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target specifies every positive length and every pair of disjoint blocks of that length. A proof settles the universal claim. One pair with a common least common multiple suffices for a disproof.",
+      "credit": "Paul Erdős posed the conjecture. Erdős and Ronald L. Graham recorded that the Thue–Siegel theorem gives only finitely many equal least common multiple pairs for each fixed length. The Formal Conjectures Authors recorded the Lean statement.",
+      "motivation": "The question asks whether the least common multiple of a block of consecutive positive integers can recur in a disjoint block of the same length.",
+      "statement": "Let $M(n,k)$ be the least common multiple of the $k$ consecutive integers $n+1,\\ldots,n+k$. Is it true that two disjoint intervals of the same length always have different least common multiples? In the notation above, the conjecture is $$M(n,k)\\ne M(m,k).$$",
+      "title": "Erdős Problem 677 on least common multiples of disjoint equal-length intervals"
+    },
+    "zh": {
+      "contribution": "Lean 目标覆盖每个正长度和该长度的所有不交区间对。全称证明可以证实猜想。一对最小公倍数相等的合格区间即可否证猜想。",
+      "credit": "Paul Erdős 提出猜想。他与 Ronald L. Graham 记载了由 Thue–Siegel 定理所得的固定长度有限性。The Formal Conjectures Authors 提供了固定的 Lean 陈述。",
+      "motivation": "这道题问一段连续正整数的最小公倍数，会不会出现在另一段等长且与它互不相交的区间中。",
+      "statement": "记 $M(n,k)$ 为连续 $k$ 个整数 $n+1,\\ldots,n+k$ 的最小公倍数。两段互不相交且等长的区间，其最小公倍数一定不同吗？用上述记号，猜想为 $$M(n,k)\\ne M(m,k).$$",
+      "title": "Erdős 第 677 题的等长不交区间最小公倍数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261213-093745-7A47-DisjointEqualLengthIntervalsHaveDifferentLeastCommonMultiples",
+  "review_scope": {
+    "boundary_cases": "k 为零时两段为空，由正长度条件排除。k 为一时比较两个单项区间。m 等于 n 加 k 时两段相邻且不交，允许参加比较。",
+    "correspondence": {
+      "conclusion": "冻结稿比较 M(n,k) 和 M(m,k)。Lean 交换了不等式两边的书写顺序，利用不相等的对称性得到同一断言。",
+      "correspondence": "从原问的区间对出发，取两段首项各减一作为自然数基点，并把左段记为 n。反向从任一满足前提的 Lean 三元组取两个左开右闭自然数区间，恢复原问中的区间对及其最小公倍数。",
+      "definitions": "自然数有序区间 Ioc n (n+k) 的元素为 n+1 到 n+k，恰与原文 n+i、1 ≤ i ≤ k 的取值相同。对该有限集合以恒等函数取最小公倍数，得到 M(n;k)。",
+      "hypotheses": "两个基点为非负整数，共用一个正整数长度。按首项把两段从左到右排序后，两段不交等价于 m+1 > n+k，也等价于 m ≥ n+k。",
+      "reviewer": "site-review-bzjYec1Olwh_7k_GtrJ4s-kdmvWLLop0zGaxIqwhHfk",
+      "scope": "闭合 Prop 考察全部正长度和全部允许的基点。证明回答等长原问，否证等价于存在一对满足相同的长度和不交条件、最小公倍数相等的区间。1979 年印本另问不同长度及严格大小关系，索引将不同长度的解数放在补充说明。",
+      "source_statement": "Erdős 在 1979 年《Mathematics Magazine》第 67 页第 2 项先定义区间最小公倍数，再猜想当 m ≥ n + k 时，M(n;k) 与 M(m;k) 不相等。E677 索引把同一断言写成真假问题。"
+    },
+    "dependencies": "冻结目标仅导入 Mathlib。固定上游的 Finset.lcmInterval 定义体逐字为 (Finset.Ioc n (n + k)).lcm id。冻结目标直接展开该定义，并保留上游声明的全部量词、前提和结论。",
+    "domains": "m、n、k 均由自然数全称量化。k 为正使两段都恰有 k 项，起点偏移为零时首项为一。",
+    "nonvacuity": "每个正长度都可选 n 为零、m 为 k 来满足前提。比如长度一时，两段分别只含一和二，对应最小公倍数分别为一和二。",
+    "preparer": "site-publication-214b3aff4fb1045ea5695a14e66a7bbf024f565e",
+    "reviewer": "site-review-bzjYec1Olwh_7k_GtrJ4s-kdmvWLLop0zGaxIqwhHfk",
+    "source_sha256": "e5bde81c2802a65f2f5d85a4ef343ab8808e7b0666857918c8f4071ed2fc9c13",
+    "target_digest": "16b46dbc42f14adb504e364b4325a7613d7e100673f47e16b60120f8a4183b5c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Some Unconventional Problems in Number Theory (Mathematics Magazine, March 1979), page 67, item 2, opening equal-length clause.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the conjecture. Erdős and Ronald L. Graham recorded finiteness for each fixed interval length via the Thue–Siegel theorem. The Formal Conjectures Authors supplied the fixed Lean statement.",
+    "revision": "214b3aff4fb1045ea5695a14e66a7bbf024f565e",
+    "sha256": "e5bde81c2802a65f2f5d85a4ef343ab8808e7b0666857918c8f4071ed2fc9c13"
+  },
+  "source_digest": "e5bde81c2802a65f2f5d85a4ef343ab8808e7b0666857918c8f4071ed2fc9c13",
+  "sources": {
+    "README.md": {
+      "sha256": "e5bde81c2802a65f2f5d85a4ef343ab8808e7b0666857918c8f4071ed2fc9c13"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (m n k : ℕ), k > 0 → m ≥ n + k →\n  (Finset.Ioc m (m + k)).lcm id ≠ (Finset.Ioc n (n + k)).lcm id\n)\n",
+    "state": "preparing",
+    "target_digest": "16b46dbc42f14adb504e364b4325a7613d7e100673f47e16b60120f8a4183b5c"
+  },
+  "target_id": "proposition"
+}
