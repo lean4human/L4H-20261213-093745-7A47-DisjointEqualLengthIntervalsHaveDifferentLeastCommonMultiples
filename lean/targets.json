@@ -9,5 +9,33 @@
   "harness_revision": "84009d86218d9cbd7ae39fa138402d8f2b212e07",
   "repository": "lean4human/L4H-20261213-093745-7A47-DisjointEqualLengthIntervalsHaveDifferentLeastCommonMultiples",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "16b46dbc42f14adb504e364b4325a7613d7e100673f47e16b60120f8a4183b5c",
+      "source": {
+        "revision": "fc7c166522fb7267008255bc3fc867191cb073ab",
+        "path": "README.md",
+        "sha256": "9446eb9f664160c00c73b762975967720a945c6ce8a91b69c30462d1e86dae8a",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Some Unconventional Problems in Number Theory (Mathematics Magazine, March 1979), page 67, item 2, opening equal-length clause.",
+        "prior_credit": "Paul Erdős posed the conjecture. Erdős and Ronald L. Graham recorded finiteness for each fixed interval length via the Thue–Siegel theorem. The Formal Conjectures Authors supplied the fixed Lean statement."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $M(n,k)$ be the least common multiple of the $k$ consecutive integers $n+1,\\ldots,n+k$. Is it true that two disjoint intervals of the same length always have different least common multiples? In the notation above, the conjecture is $$M(n,k)\\ne M(m,k).$$",
+          "title": "Erdős Problem 677 on least common multiples of disjoint equal-length intervals",
+          "value": "A single proposition specifies the interval endpoints and disjointness condition, so a proof or a pair of disjoint equal-length intervals with equal least common multiples can be checked against the same target."
+        },
+        "zh": {
+          "statement": "记 $M(n,k)$ 为连续 $k$ 个整数 $n+1,\\ldots,n+k$ 的最小公倍数。两段互不相交且等长的区间，其最小公倍数一定不同吗？用上述记号，猜想为 $$M(n,k)\\ne M(m,k).$$",
+          "title": "Erdős 第 677 题的等长不交区间最小公倍数猜想",
+          "value": "用一个命题固定两段区间的端点与不交条件，使全称证明和最小公倍数相等的一对等长不交区间都能用同一目标核验。"
+        }
+      }
+    }
+  }
 }
