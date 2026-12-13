@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "左端基点排除，右端 n+k 保留。基点为零时从一取起，长度为一时最小公倍数就是唯一的元素。",
+      "clause": "interval-lcm",
+      "conclusion": "定义项求出左段的最小公倍数，右段用相同构造把基点替换为 m。比较的是这两个值。",
+      "definitions": "Ioc n (n+k) 包含严格大于 n 且不大于 n+k 的自然数。lcm id 取集合元素本身的最小公倍数，与原文方括号记号相同。",
+      "dependencies": "固定上游 Finset.lcmInterval 的定义体与冻结表达式相同，Mathlib 的有限有序区间与自然数最小公倍数给出其含义。",
+      "hypotheses": "正长度让区间为非空正整数集合。基点为非负整数。两段不交的条件只在比较它们时使用，定义单段最小公倍数时无需该条件。",
+      "nonvacuity": "比如 n 为四、k 为三时，集合恰有五、六、七三个元素，lcm id 得到二百一十，可直接与原文例子中的左段核对。",
+      "quantifiers": "M 的定义适用于各个自然数基点和每个正长度。原文的项指标依次遍历一到该长度，Lean 的有限集合对应同一遍历。",
+      "scope_and_credit": "Paul Erdős 在 Mathematics Magazine 第 67 页第 2 项定义 M，Formal Conjectures Authors 提供了同一函数的 Lean 表达式。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "k 为一仍受命题约束。k 为零会令两个区间都为空，因此原文的非空区间和冻结目标的正长度条件一致。",
+      "clause": "quantifiers-and-length",
+      "conclusion": "只要对应基点满足不交条件，就对该长度比较两段的最小公倍数。全称量词保证这一判断涵盖每个允许长度。",
+      "definitions": "n 和 m 是两段首项减一得到的基点。公共的参数 k 是每段的项数，所以一次赋值产生两段等长区间。",
+      "dependencies": "自然数的顺序及加法解释基点与长度。固定的 Erdos677.erdos_677 使用相同的自然数绑定与正长度前提。",
+      "hypotheses": "对自然数 k，k > 0 与题面的整数 k ≥ 1 等价。基点 m、n 的非负性由自然数类型给出。",
+      "nonvacuity": "任取正长度 k，基点 n 为零且 m 为 k 的相邻区间对都使两条前提成立，因而每个允许长度都有实例。",
+      "quantifiers": "m、n 和 k 都在 Prop 内全称绑定。每个正长度与所有合格的自然数基点都受量化，没有固定测试长度或搜索上限。",
+      "scope_and_credit": "等长猜想源于 Paul Erdős 的第 2 项开头。Erdős 与 Graham 给出的固定长度有限性属于部分结果，仍允许反例存在。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 m 等于 n+k 时，右段从 n+k+1 开始，两段相邻。m 等于 n+k−1 时两段共用 n+k，该情形被前提排除。",
+      "clause": "disjointness",
+      "conclusion": "端点条件作为蕴含的前提，随后断言两段最小公倍数不等。交换两段只交换不等式两边，真假相同。",
+      "definitions": "左段末项是 n+k，右段首项是 m+1。自然数上的 m ≥ n+k 恰好表示该首项严格大于左段末项。",
+      "dependencies": "该条件仅用离散自然数顺序和区间端点。1979 年印本第 67 页及 1980 年书第 76 页重述都保留允许等号的边界。",
+      "hypotheses": "若 n ≤ m 且 m < n+k，则 m+1 同时属于两段，说明不交要求 m ≥ n+k。反向由两段的端点顺序立即得到不交。",
+      "nonvacuity": "例如取 n 为零、k 为二、m 为二，区间是一到二和三到四。两段相邻且不交，前提按等号成立。",
+      "quantifiers": "每个正长度下，对所有从左到右排列的基点作比较。任意两段不交等长区间都能通过按首项排序得到这种排列。",
+      "scope_and_credit": "Erdős 的等长条款及 E677 主问题都写 m ≥ n+k。题面的日常语言通过给两段排序覆盖同样的区间对。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "相邻等长区间纳入判断。重叠区间、空段和不同长度的相等例子均无法组成满足当前前提的见证。",
+      "clause": "universal-inequality",
+      "conclusion": "目标为右段与左段的最小公倍数不相等。对调顺序不改变真假，证明及否证分别回答原问的是与否。",
+      "definitions": "两个 Finset.Ioc 以同一个 k 构造，分别对各自的元素取自然数最小公倍数。等号或不等号比较的是这些自然数。",
+      "dependencies": "Lean 直接使用 Mathlib 定义闭合 Prop。上游定理声明的证明体是 sorry，函数展开对应陈述，书中的有限性也只提供部分进展。",
+      "hypotheses": "见证必须有正的公共长度，且右段基点至少达到左段末项。由任一合格相等配对也能直接代入 Lean 全称命题导出矛盾。",
+      "nonvacuity": "长度一且取基点零和一时，最小公倍数分别为一和二，说明前提可满足且这时确实比较两个不同的值。",
+      "quantifiers": "命题逐一覆盖满足前提的所有三元组。经典否定全称量词与蕴含后，得到一组满足两条前提且使两最小公倍数相等的见证。",
+      "scope_and_credit": "Paul Erdős 提出完整等长猜想。原文列举的长度三与二、四与二的相等配对，以及 Erdős 与 Graham 的有限性记录，都有各自的限定范围。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f4ca78aad98821f765ca06ceb332bd02a215b8b442a2180af62c55bbb6c338f5",
+  "repository": "lean4human/L4H-20261213-093745-7A47-DisjointEqualLengthIntervalsHaveDifferentLeastCommonMultiples",
+  "reviewer_operation": "site-review-bzjYec1Olwh_7k_GtrJ4s-kdmvWLLop0zGaxIqwhHfk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "印本第 67 页第 2 项的定义使用从 n+1 到 n+k 的整数，随后原句为 “I conjecture that for m ≥ n + k, M(n;k) ≠ M(m;k)”。等长断言在推广到另一长度之前已完整提出。E677 索引主体、同年 Acta 第 78 页第 3 节末的重述和 Erdős 与 Graham 的 1980 年著作第 76 页保留同一不交边界。冻结稿的双语区间表述通过按首项排序恢复该原句，双语不等式又通过不相等的对称性对应 Lean。证明覆盖全部三元组。按经典逻辑，否证给出一个正长度、两个符合不交边界的自然数基点及最小公倍数相等，直接回答原问。原文和上游举出的 210 与 420 的重复值来自不同长度。Thue–Siegel 所给的是每个固定长度的相等配对有限性，仍容许有限个反例。所核材料将完整等长命题登记为猜想，数论分类与原文主题、索引标签和上游 AMS 11 一致。",
+  "source_digest": "e5bde81c2802a65f2f5d85a4ef343ab8808e7b0666857918c8f4071ed2fc9c13",
+  "target_id": "proposition"
+}
